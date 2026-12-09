@@ -15,7 +15,7 @@ RUN npm run build
 # --- Stage 2: build the jar (thrown away after the build) ---
 # The official Gradle image has the same Gradle 9.9.2 as our wrapper, so nothing is downloaded
 # from GitHub (that host times out from Docker on this Mac; see T5 results in the task doc).
-FROM gradle:9.9.2-jdk21-alpine AS app
+FROM gradle:9.9.3-jdk21-alpine AS app
 WORKDIR /src/backend
 COPY backend/settings.gradle.kts backend/build.gradle.kts backend/gradle.properties ./
 COPY backend/gradle/gradle-daemon-jvm.properties ./gradle/
